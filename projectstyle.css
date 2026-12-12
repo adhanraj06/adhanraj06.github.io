@@ -105,7 +105,8 @@ footer p {
 /* Space Map Container */
 .space-map {
     position: relative;
-    width: 97.5vw;  /* Adjusted width for full-screen */
+    width: 100%;
+    max-width: 100%;
     min-height: 85vh; /* Adjusted height for full-screen */
     background: radial-gradient(circle, #0b0b0b, #1d1d1d),
                 radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px); /* Added stars effect */
@@ -456,6 +457,16 @@ footer p {
     max-width: 1120px;
 }
 
+.project-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.planet-popup.has-table table {
+    min-width: 850px;
+}
+
 /* Close button inside the popup */
 .close-btn-left {
     position: absolute;
@@ -464,6 +475,9 @@ footer p {
     font-size: 50px;
     cursor: pointer;
     color: white;
+    border: 0;
+    background: transparent;
+    line-height: 1;
 }
 
 /* Close button inside the popup */
@@ -474,6 +488,9 @@ footer p {
     font-size: 50px;
     cursor: pointer;
     color: white;
+    border: 0;
+    background: transparent;
+    line-height: 1;
 }
 
 .project-link-box {
@@ -1576,12 +1593,15 @@ tr:last-child td {
         align-items: center;
         justify-content: center;
         vertical-align: middle;
-        margin: 0 8px 0 0;
-        flex: 0 0 26px;
+        width: 44px;
+        height: 44px;
+        margin: 0 6px 0 0;
+        flex: 0 0 44px;
+        line-height: 44px;
     }
     
     .space-map {
-        width: 91vw;
+        width: 100%;
     }
 
     /* Scale down the central object */
@@ -1703,96 +1723,96 @@ tr:last-child td {
     /* Orbit Animations */
     @keyframes orbit-1 {
         0% {
-            transform: translate(-50%, -50%) rotate(0deg) translateX(80px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(0deg) translateX(35px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(360deg) translateX(80px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(360deg) translateX(35px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-2 {
         0% {
-            transform: translate(-50%, -50%) rotate(180deg) translateX(80px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(180deg) translateX(35px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(540deg) translateX(80px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(540deg) translateX(35px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-3 {
         0% {
-            transform: translate(-50%, -50%) rotate(30deg) translateX(130px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(30deg) translateX(55px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(390deg) translateX(130px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(390deg) translateX(55px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-4 {
         0% {
-            transform: translate(-50%, -50%) rotate(210deg) translateX(130px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(210deg) translateX(55px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(570deg) translateX(130px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(570deg) translateX(55px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-5 {
         0% {
-            transform: translate(-50%, -50%) rotate(60deg) translateX(180px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(60deg) translateX(75px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(420deg) translateX(180px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(420deg) translateX(75px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-6 {
         0% {
-            transform: translate(-50%, -50%) rotate(240deg) translateX(180px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(240deg) translateX(75px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(600deg) translateX(180px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(600deg) translateX(75px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-7 {
         0% {
-            transform: translate(-50%, -50%) rotate(90deg) translateX(230px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(90deg) translateX(95px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(450deg) translateX(230px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(450deg) translateX(95px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-8 {
         0% {
-            transform: translate(-50%, -50%) rotate(270deg) translateX(230px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(270deg) translateX(95px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(630deg) translateX(230px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(630deg) translateX(95px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-9 {
         0% {
-            transform: translate(-50%, -50%) rotate(120deg) translateX(280px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(120deg) translateX(115px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(480deg) translateX(280px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(480deg) translateX(115px) rotate(-360deg);
         }
     }
 
     @keyframes orbit-10 {
         0% {
-            transform: translate(-50%, -50%) rotate(300deg) translateX(280px) rotate(0deg);
+            transform: translate(-50%, -50%) rotate(300deg) translateX(115px) rotate(0deg);
         }
         100% {
-            transform: translate(-50%, -50%) rotate(660deg) translateX(280px) rotate(-360deg);
+            transform: translate(-50%, -50%) rotate(660deg) translateX(115px) rotate(-360deg);
         }
     }
 
-    table {
-        width: 94%;
+    .planet-popup.has-table table {
+        width: 850px;
         margin: 10px auto; /* Adjust margin */
     }
 
@@ -1802,7 +1822,7 @@ tr:last-child td {
     }
 
     /* Remove box shadow effect on smaller screens */
-    table {
+    .planet-popup.has-table table {
         box-shadow: none;
     }
 
@@ -1826,4 +1846,22 @@ tr:last-child td {
         background-color: #333; /* Darker background for odd rows */
     }
 
+    .planet {
+        width: 36px !important;
+        height: 36px !important;
+        padding: 12px;
+        background-clip: content-box;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }

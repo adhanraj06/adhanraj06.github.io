@@ -355,7 +355,7 @@
 
     .programs-more-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -426,6 +426,14 @@
       display: grid;
       gap: 16px;
       margin-top: 16px;
+    }
+
+    .programs-more summary:focus-visible,
+    .experience-more summary:focus-visible,
+    .experience-card:focus-visible,
+    .experience-back-link:focus-visible {
+      outline: 3px solid #9cf5df;
+      outline-offset: 4px;
     }
 
     .experience-section-note {
@@ -618,6 +626,10 @@
         gap: 2px;
         font-size: 0.82rem;
         line-height: 1.35;
+      }
+
+      .programs-more-grid {
+        grid-template-columns: 1fr;
       }
 
       .experience-heading {

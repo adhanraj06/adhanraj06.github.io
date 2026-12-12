@@ -228,11 +228,12 @@
     
     <!-- Popup Content (Hidden by default) -->
     <div id="planet-popup" class="planet-popup">
-        <span class="close-btn-left" onclick="closePlanetPopup()">×</span>
-        <span class="close-btn-right" onclick="closePlanetPopup()">×</span>
+        <button type="button" class="close-btn-left" aria-label="Close project details" onclick="closePlanetPopup()">×</button>
+        <button type="button" class="close-btn-right" aria-label="Close project details" onclick="closePlanetPopup()">×</button>
         <div class="planet-content">
             <!-- Content will be dynamically inserted here -->
         </div>
+        <div class="project-table-scroll" tabindex="0" aria-label="Scrollable trading-backtest results">
         <table>
             <thead>
                 <tr>
@@ -295,6 +296,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
     <footer>

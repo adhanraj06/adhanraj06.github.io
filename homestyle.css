@@ -523,7 +523,6 @@ header nav ul li a.active {
 
 /* General styling for floating images */
 .floating-image {
-    position: flex;
     margin-top: 10px;
     z-index: 1; /* Ensure the image floats above the text */
 }
@@ -542,13 +541,15 @@ header nav ul li a.active {
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
     header nav ul {
-        text-align: center;
-        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 0;
     }
 
     header nav ul li {
         display: block;
-        margin: 10px 0;
+        margin: 0;
     }
 
     .hero {
@@ -568,7 +569,29 @@ header nav ul li a.active {
     }
 
     .about-content {
-        padding: 20px;
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    .image-container {
+        gap: 8px;
+    }
+
+    .image-container .wide-pic {
+        width: 115px;
+        margin-top: 12px !important;
+    }
+
+    .image-container .social-btn {
+        margin-top: 12px !important;
+    }
+
+    .left-btn {
+        margin-right: 0;
+    }
+
+    .right-btn {
+        margin-left: 0;
     }
 
     .resume h2 {
@@ -576,10 +599,10 @@ header nav ul li a.active {
     }
 
     /* Adjusting font size and padding for better mobile readability */
-    .interest-content {
-        font-size: 14px; /* Reduce font size on mobile */
-        padding: 15px; /* Reduce padding to make space more efficient */
-        margin-bottom: 20px; /* Adjust margin to fit the mobile screen */
+    .interest-content.active {
+        font-size: 1rem !important;
+        padding: 15px;
+        margin-bottom: 20px;
     }
 
     /* Adjusting the heading font size */
@@ -590,7 +613,29 @@ header nav ul li a.active {
 
     /* Ensure text content inside flex containers adjusts */
     .text-content {
-        font-size: 1rem; /* Reduce text size on mobile */
+        font-size: 1rem;
+        margin: 0;
+        width: 100%;
+    }
+
+    #computer-science-content.active,
+    #finance-content > ul > div[style*="display: flex"],
+    #other-content > ul > div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #computer-science-content .icon-container,
+    #finance-content .icon-container,
+    #other-content .icon-container {
+        width: 100%;
+        max-width: 120px;
+    }
+
+    #computer-science-content .icon-container img,
+    #finance-content .icon-container img,
+    #other-content .icon-container img {
+        max-width: 100%;
     }
 }
 

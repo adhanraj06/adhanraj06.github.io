@@ -1,4 +1,6 @@
 const PLANET_TRANSFER_DURATION_MS = 850;
+const isMobileLayout = () => window.matchMedia('(max-width: 768px)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const planetData = {
     planet1: {
@@ -62,6 +64,8 @@ function trackButtonClick(buttonName) {
 }
 
 function animatePlanetToUFO(planetId) {
+    if (isMobileLayout() || prefersReducedMotion()) return;
+
     const button = document.getElementById(`${planetId}-btn`);
     const ufo = document.querySelector('.ufo-contain');
     if (!button || !ufo) return;
@@ -103,7 +107,7 @@ function animatePlanetToUFO(planetId) {
     setTimeout(() => {
         clone.remove();
         button.style.visibility = 'visible';
-    }, PLANET_TRANSFER_DURATION_MS);
+    }, isMobileLayout() || prefersReducedMotion() ? 0 : PLANET_TRANSFER_DURATION_MS);
 }
 
 // Attach event listeners for planet buttons and orbiting planets
@@ -175,15 +179,11 @@ function openPlanetPopup(planetId) {
                 table.style.display = 'none';
 
                 // Add project links where available
-                if (planetId === 'planet1' || planetId === 'planet5') {
+                if (planetId === 'planet1') {
                     const button = document.createElement('a');
-                    button.href = planetId === 'planet1'
-                        ? "https://financialmarketmonitor.github.io/"
-                        : "https://connect-ai.us";
+                    button.href = "https://financialmarketmonitor.github.io/";
                     button.className = 'project-link-box';
-                    button.innerText = planetId === 'planet1'
-                        ? 'Visit Financial Market Monitor'
-                        : 'Visit ConnectAI';
+                    button.innerText = 'Visit Financial Market Monitor';
 
                     button.style.display = 'inline-flex';
                     button.style.color = 'white';
@@ -196,7 +196,7 @@ function openPlanetPopup(planetId) {
             }
 
         }
-    }, PLANET_TRANSFER_DURATION_MS);
+    }, isMobileLayout() || prefersReducedMotion() ? 0 : PLANET_TRANSFER_DURATION_MS);
 }
 
 function handleTypeChange(selectElement) {
@@ -500,8 +500,10 @@ function generateVaporTrails() {
     createVaporTrail('planet10', '#FF6B6B'); // Coral trail for Planet 10
 }
 
-// Continuously generate messy vapor trails for all planets at intervals
-setInterval(generateVaporTrails, 25);  // Generate vapor trails every 100 milliseconds
+// Avoid generating hundreds of temporary nodes per second on touch devices.
+if (!isMobileLayout() && !prefersReducedMotion()) {
+    setInterval(generateVaporTrails, 75);
+}
 
 // Function to close the popup
 function closePlanetPopup() {
@@ -542,5 +544,7 @@ function swayUFO() {
     requestAnimationFrame(swayUFO);
 }
 
-// Start the swaying animation
-swayUFO();
+// Start the swaying animation only where the UFO is visible.
+if (!isMobileLayout() && !prefersReducedMotion()) {
+    swayUFO();
+}
