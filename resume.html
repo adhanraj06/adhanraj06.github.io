@@ -365,6 +365,25 @@
       gap: 16px;
     }
 
+    .experience-card-shell {
+      position: relative;
+      min-height: 126px;
+    }
+
+    .experience-card-shell .experience-back-link {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 2;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .experience-card.is-flipped + .experience-back-link {
+      display: inline-block;
+    }
+
     .experience-more {
       margin-top: 2px;
       padding-top: 2px;
@@ -605,6 +624,10 @@
       }
 
       .experience-card {
+        min-height: 188px;
+      }
+
+      .experience-card-shell {
         min-height: 188px;
       }
 
@@ -967,6 +990,7 @@
             </div>
           </button>
 
+          <div class="experience-card-shell">
           <button class="experience-card" type="button" aria-label="Flip Executive Board Member at Computer Science Youth of America card">
             <div class="experience-card-inner">
               <div class="experience-face front">
@@ -985,10 +1009,11 @@
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
                 <div class="experience-back-copy">Free CS Education for 950+ Students Globally + $285K Raised</div>
-                <a class="experience-back-link" href="https://www.csya-edu.org/" target="_blank" rel="noopener noreferrer">https://www.csya-edu.org/</a>
               </div>
             </div>
           </button>
+          <a class="experience-back-link" href="https://www.csya-edu.org/" target="_blank" rel="noopener noreferrer">https://www.csya-edu.org/</a>
+          </div>
 
           <button class="experience-card" type="button" aria-label="Flip Computational Fluid Dynamics Researcher at University of North Texas card">
             <div class="experience-card-inner">
