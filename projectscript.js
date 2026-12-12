@@ -1,55 +1,56 @@
-// Data for each planet (you can expand this as needed)
+const PLANET_TRANSFER_DURATION_MS = 850;
+
 const planetData = {
     planet1: {
         title: "Financial Market Monitor",
         timeframe: "September 2024 - May 2026",
-        content: "Independent market publication covering macro, earnings, M&A, equities, and FX.<br><br>Built around recurring research workflows, cross-asset synthesis, and Bloomberg-driven analysis.<br><br>Reached 1,000+ readers.",
+        content: "Independent market research publication covering global macro, corporate earnings, M&A, equities, and FX.<br><br>Published recurring reports synthesizing cross-asset market developments through fundamental research and Bloomberg Terminal analysis.<br><br>Reached 1,000+ readers worldwide and generated 1,500+ cumulative views.",
     },
     planet2: {
         title: "EchoAlpha",
         timeframe: "July 2025 - May 2026",
-        content: "Equity quant research pipeline built around formal SEC filings and sentiment signals.<br><br>Used Python, BeautifulSoup, FinBERT, PyTorch, NumPy, and Pandas across parsing and backtesting workflows.<br><br>Best test windows reached 75% win rates and 3x profit factors.",
+        content: "Systematic equity research pipeline exploring divergences between sentiment in SEC filings and subsequent market reactions.<br><br>Used Python, BeautifulSoup, FinBERT, and PyTorch to extract MD&A sentiment from SEC 10-Q filings, construct event-driven trading signals, and backtest contrarian strategies.<br><br>Selected historical backtests reached 75% win rates and 3x profit factors, with results compared against Monte Carlo baselines.",
     },
     planet3: {
         title: "PreTerm",
         timeframe: "April 2026",
-        content: "Prediction market terminal built for live research across Kalshi and Polymarket.<br><br>Combined React, TypeScript, Python, RAG, SQLAlchemy, and analytics pipelines in one workspace.<br><br>Included ingestion, copilot tooling, scenario modeling, and signal extraction.",
+        content: "Prediction-market research terminal combining Kalshi, Polymarket, financial news, and macro data in one workspace.<br><br>Built with React, TypeScript, Python, FastAPI, and SQLAlchemy, featuring market-data ingestion, sentiment analysis, headline mapping, regime analysis, and a context-aware RAG copilot.<br><br>Implemented 46 REST endpoints, 16 relational tables, and 6 external data/AI integrations.",
     },
     planet4: {
         title: "PromptCAD",
         timeframe: "April 2026",
-        content: "Conversational CAD copilot for turning text and voice prompts into OpenSCAD output.<br><br>Built with Python, Next.js, React, Gemini API, OpenSCAD, and ElevenLabs.<br><br>Generated printable STL artifacts with iterative updates and compile-error recovery.",
+        content: "Conversational AI CAD copilot converting text and voice prompts into editable 3D models and printable STL files.<br><br>Built with TypeScript, Next.js, React, Gemini API, OpenSCAD, and Three.js, with interactive model previews, conversational editing, and optional ElevenLabs voice output.<br><br>Implemented automated compile-error recovery and up to two quality-repair passes using structural geometry checks.",
     },
     planet5: {
         title: "ConnectAI",
         timeframe: "October 2025",
-        content: "AI outreach platform built around async profile parsing, company discovery, and message generation.<br><br>Powered by FastAPI, Docker, Next.js, TypeScript, and Tailwind across a full-stack workflow.<br><br>Scaled to 1,500+ profile analyses, 2,000+ company discoveries, and 40,000+ generated messages.",
+        content: "Full-stack AI outreach platform for personalized networking, profile analysis, company discovery, and message generation.<br><br>Built with Python, asynchronous FastAPI services, Next.js, TypeScript, Docker, and Tailwind CSS, combining NLP-based analysis with automated research and message generation.<br><br>Processed 1,500+ profile analyses and 2,000+ company discoveries, generating 40,000+ personalized messages.",
     },
     planet6: {
         title: "RaceNebula",
         timeframe: "October 2025",
-        content: "Real-time Formula 1 telemetry and simulation platform.<br><br>Built with Python, Flask, FastF1, Pandas, NumPy, Scikit-Learn, and React for low-latency analytics.<br><br>Handled 500+ fields per second across 20+ drivers and reached about 0.8 ROC AUC on pit-stop models.",
+        content: "Real-time Formula 1 telemetry analytics and race simulation platform combining live driver data with machine-learning predictions.<br><br>Built with Python, Flask, FastF1, Scikit-learn, and React, featuring Random Forest pit-stop models using 15 engineered features and simulations of tire wear, fuel load, and engine temperature.<br><br>Processed 500+ telemetry fields per second across 20+ drivers, achieving approximately 0.80 ROC-AUC on pit-stop predictions.",
     },
     planet7: {
         title: "MacroDynamiX",
         timeframe: "April 2025 - September 2025",
-        content: "Macro regime classification and forecasting engine built on monthly FRED data.<br><br>Used Python, machine learning, statistical modeling, and time-series workflows across 120+ indicators since 1959.<br><br>Reached up to 78% R² and 87.7% directional accuracy on S&P 500 return forecasts.",
+        content: "Macroeconomic forecasting and regime-classification engine analyzing relationships between economic conditions, equity returns, and market risk.<br><br>Used Python, machine learning, and time-series analysis across 120+ monthly FRED indicators dating to 1959, developing a custom Market Health Index, ensemble regression models, and market-regime classifications.<br><br>Best historical model evaluations reached 78% R² and 87.7% directional accuracy on S&P 500 monthly return forecasts.",
     },
     planet8: {
         title: "NYC Taxi Data External Sort",
         timeframe: "September 2025",
-        content: "External sorting and cleanup pipeline for large taxi datasets under tight memory limits.<br><br>Built in Java with Maven and Kryo, then deployed on Google Compute Engine and Linux.<br><br>Processed 16+ GB at roughly 1.2M rows per minute and finished in under 45 minutes.",
+        content: "External-memory sorting and data-cleaning pipeline designed to process datasets substantially larger than available RAM.<br><br>Built with Java, Maven, and Kryo, using disk-efficient sorting and malformed-record handling on a Google Compute Engine instance with 2 vCPUs and 2 GB of memory.<br><br>Processed 16+ GB of NYC taxi data at approximately 1.2 million rows per minute, completing the full dataset in under 45 minutes.",
     },
     planet9: {
         title: "Dynamic Memory Allocator",
         timeframe: "February 2025",
-        content: "Custom malloc/free-style allocator written from scratch in C.<br><br>Included 16-byte alignment, explicit free lists, binning, bitwise metadata, and coalescing logic.<br><br>Reached 100% correctness across 24 traces with about 70% utilization and 1,900 ops per second.",
+        content: "Custom heap memory allocator implemented from scratch in C, supporting malloc/free-style allocation and deallocation.<br><br>Designed segregated free lists with 16-byte alignment, packed block metadata, binning, and block splitting and coalescing for efficient memory reuse.<br><br>Passed all 24 correctness traces, averaging approximately 70% memory utilization and 1,900 operations per second.",
     },
     planet10: {
         title: "Algorithmic Trading Bot",
         timeframe: "October 2024 - December 2024",
-        content: "Mid-frequency trading system explored across gold, equities, and crypto.<br><br>Built with Pine Script, Python, NumPy, Pandas, and statistical analysis workflows.<br><br>XAU/USD testing reached 32.59% return with a 57.26% win rate and 5.84% max drawdown.",
-    }
+        content: "Systematic MFT strategy research across gold, equities, and crypto.<br><br>Built with Pine Script and Python, using statistical analysis and backtesting to evaluate returns, win rates, drawdowns, and risk-adjusted performance.<br><br>XAU/USD backtest returned 32.59% versus 28.07% buy-and-hold, with a 57.26% win rate and 5.84% maximum drawdown.",
+    },
 };
 
 function trackButtonClick(buttonName) {
@@ -78,7 +79,7 @@ function animatePlanetToUFO(planetId) {
     clone.style.height = `${buttonRect.height}px`;
     clone.style.zIndex = '9999';
     clone.style.pointerEvents = 'none';
-    clone.style.transition = 'transform 2s ease-in-out, opacity 2s ease-in-out';
+    clone.style.transition = `transform ${PLANET_TRANSFER_DURATION_MS}ms ease-in-out, opacity ${PLANET_TRANSFER_DURATION_MS}ms ease-in-out`;
     clone.style.margin = '0';
     clone.style.transform = 'none';
     clone.style.opacity = '1';
@@ -102,7 +103,7 @@ function animatePlanetToUFO(planetId) {
     setTimeout(() => {
         clone.remove();
         button.style.visibility = 'visible';
-    }, 2000);
+    }, PLANET_TRANSFER_DURATION_MS);
 }
 
 // Attach event listeners for planet buttons and orbiting planets
@@ -195,7 +196,7 @@ function openPlanetPopup(planetId) {
             }
 
         }
-    }, 2000); // <-- 2 second delay
+    }, PLANET_TRANSFER_DURATION_MS);
 }
 
 function handleTypeChange(selectElement) {

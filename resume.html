@@ -92,6 +92,18 @@
     }
 
     .resume-contact-box {
+      order: 0;
+    }
+
+    .experience-resume-section {
+      order: 1;
+    }
+
+    .programs-resume-section {
+      order: 2;
+    }
+
+    .resume-contact-box {
       background: rgba(10, 16, 31, 0.48);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 22px;
@@ -353,6 +365,69 @@
       gap: 16px;
     }
 
+    .experience-more {
+      margin-top: 2px;
+      padding-top: 2px;
+      text-align: center;
+    }
+
+    .experience-more summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(127, 221, 201, 0.2);
+      background: rgba(127, 221, 201, 0.1);
+      color: #e9fff9;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .experience-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .experience-more summary::after {
+      content: '↓';
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .experience-more[open] summary::after {
+      content: '↑';
+    }
+
+    .experience-more summary:hover {
+      transform: translateY(-1px);
+      background: rgba(127, 221, 201, 0.16);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .experience-more-label-less {
+      display: none;
+    }
+
+    .experience-more[open] .experience-more-label-more {
+      display: none;
+    }
+
+    .experience-more[open] .experience-more-label-less {
+      display: inline;
+    }
+
+    .experience-more-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
     .experience-section-note {
       margin: -8px 0 16px;
       text-align: center;
@@ -431,6 +506,19 @@
       color: #ffffff;
       text-wrap: balance;
       max-width: 92%;
+    }
+
+    .experience-back-link {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      color: #9cf5df;
+      text-decoration-color: rgba(156, 245, 223, 0.7);
+    }
+
+    .experience-back-link:hover {
+      color: #ffffff;
+      text-decoration-color: #ffffff;
     }
 
     .experience-meta {
@@ -591,7 +679,7 @@
         Please reach out to me for a tailored resume or if you'd like to discuss opportunities.
       </div>
 
-      <section class="resume-section">
+      <section class="resume-section programs-resume-section">
         <div class="section-header">
           <h2>Selective Early Talent Programs</h2>
         </div>
@@ -701,7 +789,7 @@
         </details>
       </section>
 
-      <section class="resume-section">
+      <section class="resume-section experience-resume-section">
         <div class="section-header">
           <h2>Experience</h2>
         </div>
@@ -718,13 +806,13 @@
                   </div>
                 </div>
                 <div class="experience-meta">
-                  <div>Aug. 2026 - Dec. 2026</div>
-                  <div>Redwood City, CA</div>
+                  <div>Aug. 2026 - Present</div>
+                  <div>San Mateo, CA</div>
                 </div>
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">ML Workload Compute Cost Optimization & Estimation</div>
+                <div class="experience-back-copy">ML Workload Cost Estimation + Platform Infrastructure (Multi-Cloud &amp; IaC Migration)</div>
               </div>
             </div>
           </button>
@@ -746,7 +834,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Cloud Infrastructure On-Call Automation, Incident Triage & Workflows</div>
+                <div class="experience-back-copy">Cloud Infrastructure Automation for Incident Triage Workflows</div>
               </div>
             </div>
           </button>
@@ -768,11 +856,17 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Financial Intelligence Platform, Petroleum &amp; Energy Economics</div>
+                <div class="experience-back-copy">Financial Intelligence Platform for Petroleum &amp; Energy Economics</div>
               </div>
             </div>
           </button>
 
+          <details class="experience-more">
+            <summary>
+              <span class="experience-more-label-more">Show 8 More Experiences</span>
+              <span class="experience-more-label-less">Show Fewer Experiences</span>
+            </summary>
+            <div class="experience-more-stack">
           <button class="experience-card" type="button" aria-label="Flip Undergraduate Research Assistant at University of Texas at Austin card">
             <div class="experience-card-inner">
               <div class="experience-face front">
@@ -790,7 +884,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">LLM Systems &amp; GPU/CPU Optimization + Financial Mathematics Research (Stochastic Processes, Volatility Modeling, Commodities Forecasting) + Geoscience ML/NLP</div>
+                <div class="experience-back-copy">ML Systems + Geoscience ML + Markets &amp; Financial Mathematics</div>
               </div>
             </div>
           </button>
@@ -812,7 +906,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Real-Time Event-Driven Market Data Systems, Fintech Gaming Platform Architecture</div>
+                <div class="experience-back-copy">Event-Driven Financial Markets Competition Platform</div>
               </div>
             </div>
           </button>
@@ -834,7 +928,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Generalist Industry Group Head, Only First-Year Selected for the 2024 Program</div>
+                <div class="experience-back-copy">Generalist Industry Head + Only First-Year Selected (Fall 2024)</div>
               </div>
             </div>
           </button>
@@ -856,7 +950,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Institutional Equity Research on Walmart &amp; Atmos Energy, Valuation &amp; Investment Banking Exposure</div>
+                <div class="experience-back-copy">Coverage on Walmart (WMT) &amp; Atmos Energy (ATO)</div>
               </div>
             </div>
           </button>
@@ -878,7 +972,8 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">International CS Education Nonprofit Leadership, 950+ Students Reached, $285K+ Raised</div>
+                <div class="experience-back-copy">Free CS Education for 950+ Students Globally + $285K Raised</div>
+                <a class="experience-back-link" href="https://www.csya-edu.org/" target="_blank" rel="noopener noreferrer">https://www.csya-edu.org/</a>
               </div>
             </div>
           </button>
@@ -900,7 +995,7 @@
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Multiphysics &amp; Turbulence Simulation in ANSYS Fluent + AutoCAD</div>
+                <div class="experience-back-copy">Multiphysics Fluid–Structure Simulation + Turbulence &amp; Heat Transfer</div>
               </div>
             </div>
           </button>
@@ -916,13 +1011,13 @@
                   </div>
                 </div>
                 <div class="experience-meta">
-                  <div>July 2023 - Sept. 2023</div>
+                  <div>Aug. 2023 - Sept. 2023</div>
                   <div>Remote</div>
                 </div>
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Team Lead, Ad Campaign Performance Analytics &amp; Optimization, Awarded Star Performer + $1,000 Scholarship</div>
+                <div class="experience-back-copy">Team Lead, Ad Campaign Analytics + Star Performer ($1K Scholarship)</div>
               </div>
             </div>
           </button>
@@ -938,16 +1033,18 @@
                   </div>
                 </div>
                 <div class="experience-meta">
-                  <div>July 2023 - Sept. 2023</div>
+                  <div>July 2023 - Aug. 2023</div>
                   <div>Remote</div>
                 </div>
               </div>
               <div class="experience-face back">
                 <div class="experience-back-title">Focus</div>
-                <div class="experience-back-copy">Team Lead, Product Strategy &amp; Innovation Consulting For Emerging Consumer Technology, Awarded $500 Scholarship</div>
+                <div class="experience-back-copy">Team Lead, Emerging Consumer Tech Product Strategy + $500 Scholarship</div>
               </div>
             </div>
           </button>
+            </div>
+          </details>
         </div>
       </section>
     </div>
